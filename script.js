@@ -9,12 +9,9 @@ const animals = [
 	{ id: 8, name: "Beowulf", species: "dog", age: 7, adopted: true },
 ];
 
-// Instructions for every task are in README.md.
-// Write your code below each heading,
-// Be sure to add your own comments to the code you are writing
-
 // ---------------------------------------------------------------------------
-// Task 1 — Animal names with .map()
+/* I mapped the animals in animals to an empty
+array called mappedanimals and printed the array once I filled it*/
 // ---------------------------------------------------------------------------
 
 let mappedAnimals = []
@@ -27,7 +24,8 @@ for (animal in animals) {
 console.log(mappedAnimals);
 
 // ---------------------------------------------------------------------------
-// Task 2 — Log each animal with .forEach()
+/*reading animals from the animals array using foreach.
+foreach iterates through an array.*/
 // ---------------------------------------------------------------------------
 
 animals.forEach(function (animal, index) {
@@ -35,7 +33,8 @@ animals.forEach(function (animal, index) {
 });
 
 // ---------------------------------------------------------------------------
-// Task 3 — Log each animal again with for...of
+/* logging each animal name with for, its an iterative loop like
+foreach it just looks a little different */
 // ---------------------------------------------------------------------------
 
 for (animal in animals) {
@@ -43,7 +42,10 @@ for (animal in animals) {
 };
 
 // ---------------------------------------------------------------------------
-// Task 4 — Adopted and available animals with .filter()
+/*adopted variable is a function that returns all adopted animals
+of the animal array by only leaving entries where adopted is true.
+I just copied the same function and added the not (!) symbol to get
+the available ones*/
 // ---------------------------------------------------------------------------
 
 let adopted = animals.filter(function (animal) {
@@ -58,7 +60,8 @@ console.log(available);
 
 
 // ---------------------------------------------------------------------------
-// Task 5 — Available dogs with method chaining
+/* Filtering like in the last bit of code, just returning the dogs from the
+available array instead to get.. availabledogs*/
 // ---------------------------------------------------------------------------
 
 let availableDogs = available.filter(function (animal) {
@@ -68,7 +71,9 @@ let availableDogs = available.filter(function (animal) {
 console.log(availableDogs);
 
 // ---------------------------------------------------------------------------
-// Task 6 — Average age with .reduce()
+/* total ages adds up the ages of the animals starting at zero,
+then i divided by the animal array length or total animal number
+for an avg*/
 // ---------------------------------------------------------------------------
 
 let totalAges = animals.reduce(function (total, animal) {
@@ -79,7 +84,7 @@ let avgAge = totalAges / animals.length;
 
 console.log(avgAge);
 // ---------------------------------------------------------------------------
-// Task 7 — Write isCat, isAdopted, and getName
+/* pretty simple comparison functions for later chaining*/
 // ---------------------------------------------------------------------------
 
 function isCat(animal) {
@@ -95,7 +100,9 @@ function getName(animal) {
 };
 
 // ---------------------------------------------------------------------------
-// Task 8 — Adopted cats, using your own functions as callbacks
+/* empty array adoptedcats to be filled and printed.
+use the functions from before to do a chained comparison check or nested.
+going through the animals array and comparing each animal to the function criteria*/
 // ---------------------------------------------------------------------------
 
 let adoptedCats = [];
@@ -113,7 +120,9 @@ adoptedCats.forEach(function(cat){
 });
 
 // ---------------------------------------------------------------------------
-// Task 9 — Write makeSpeciesChecker (a closure)
+/* A function that returns a function. The function it returns does  a comparison.
+by creating a makespecieschecker function, you put in the species and 
+the returned function does the comparing so its easier to use.*/
 // ---------------------------------------------------------------------------
 
 function makeSpeciesChecker(species){
@@ -134,5 +143,7 @@ animals.forEach(function (animal, index){
 });
 
 // ---------------------------------------------------------------------------
-// Task 10 — Build isDog and isRabbit, then log their names
+/* I did this above this comment, but I use the function maker explained before
+to check for animal species, the rest is just a basic loop and check through the animals array
+again*/
 // ---------------------------------------------------------------------------
