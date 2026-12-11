@@ -46,10 +46,10 @@ for (animal in animals) {
 // Task 4 — Adopted and available animals with .filter()
 // ---------------------------------------------------------------------------
 
-let adopted = animals.filter(function(animal){
+let adopted = animals.filter(function (animal) {
 	return animal.adopted
 });
-let available = animals.filter(function(animal){
+let available = animals.filter(function (animal) {
 	return !animal.adopted
 });
 
@@ -61,7 +61,7 @@ console.log(available);
 // Task 5 — Available dogs with method chaining
 // ---------------------------------------------------------------------------
 
-let availableDogs = available.filter(function(animal){
+let availableDogs = available.filter(function (animal) {
 	return animal.species == "dog";
 });
 
@@ -71,7 +71,7 @@ console.log(availableDogs);
 // Task 6 — Average age with .reduce()
 // ---------------------------------------------------------------------------
 
-let totalAges = animals.reduce(function(total, animal){
+let totalAges = animals.reduce(function (total, animal) {
 	return total + animal.age;
 }, 0);
 
@@ -82,32 +82,43 @@ console.log(avgAge);
 // Task 7 — Write isCat, isAdopted, and getName
 // ---------------------------------------------------------------------------
 
-function isCat(animal){
-	if (animal.species == "cat"){
+function isCat(animal) {
+	if (animal.species == "cat") {
 		return true;
 	}
-	else
-	{
-		return false;
-	}
+	return false;
 };
 
-function isAdopted(animal){
-	if (animal.isAdopted){
+function isAdopted(animal) {
+	if (animal.isAdopted == true) {
 		return true;
 	}
-	else{
-		return false;
-	}
+	return false;
 };
 
-function getName(animal){
+function getName(animal) {
 	return animal.name;
 };
 
 // ---------------------------------------------------------------------------
 // Task 8 — Adopted cats, using your own functions as callbacks
 // ---------------------------------------------------------------------------
+
+let adoptedCats = [];
+
+animals.forEach(function (animal, index) {
+	if (isCat(animal)) {
+		if (isAdopted(animal)) {
+			adoptedCats.push(getName(animal));
+			console.log(getName(animal));
+			return animal;
+		}
+	}
+});
+
+adoptedCats.forEach(function (cat, index) {
+	console.log(cat);
+});
 
 // ---------------------------------------------------------------------------
 // Task 9 — Write makeSpeciesChecker (a closure)
