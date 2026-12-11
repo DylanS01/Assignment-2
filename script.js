@@ -83,15 +83,26 @@ console.log(avgAge);
 // ---------------------------------------------------------------------------
 
 function isCat(animal){
-
+	if (animal.species == "cat"){
+		return true;
+	}
+	else
+	{
+		return false;
+	}
 };
 
 function isAdopted(animal){
-
+	if (animal.isAdopted){
+		return true;
+	}
+	else{
+		return false;
+	}
 };
 
 function getName(animal){
-
+	return animal.name;
 };
 
 // ---------------------------------------------------------------------------
