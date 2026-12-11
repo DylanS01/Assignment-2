@@ -116,6 +116,23 @@ adoptedCats.forEach(function(cat){
 // Task 9 — Write makeSpeciesChecker (a closure)
 // ---------------------------------------------------------------------------
 
+function makeSpeciesChecker(species){
+	return function(animal){
+		if (animal.species === species){
+			return true;
+		}
+	}
+}
+
+let isDog = makeSpeciesChecker("dog");
+let isRabbit = makeSpeciesChecker("rabbit");
+
+animals.forEach(function (animal, index){
+	if (isDog(animal) || isRabbit(animal)){
+		console.log(animal.name);
+	}
+});
+
 // ---------------------------------------------------------------------------
 // Task 10 — Build isDog and isRabbit, then log their names
 // ---------------------------------------------------------------------------
