@@ -82,6 +82,18 @@ console.log(avgAge);
 // Task 7 — Write isCat, isAdopted, and getName
 // ---------------------------------------------------------------------------
 
+function isCat(animal){
+
+};
+
+function isAdopted(animal){
+
+};
+
+function getName(animal){
+
+};
+
 // ---------------------------------------------------------------------------
 // Task 8 — Adopted cats, using your own functions as callbacks
 // ---------------------------------------------------------------------------
