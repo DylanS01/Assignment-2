@@ -71,6 +71,13 @@ console.log(availableDogs);
 // Task 6 — Average age with .reduce()
 // ---------------------------------------------------------------------------
 
+let totalAges = animals.reduce(function(total, animal){
+	return total + animal.age;
+}, 0);
+
+let avgAge = totalAges / animals.length;
+
+console.log(avgAge);
 // ---------------------------------------------------------------------------
 // Task 7 — Write isCat, isAdopted, and getName
 // ---------------------------------------------------------------------------
