@@ -83,17 +83,11 @@ console.log(avgAge);
 // ---------------------------------------------------------------------------
 
 function isCat(animal) {
-	if (animal.species == "cat") {
-		return true;
-	}
-	return false;
+	return animal.species === "cat";
 };
 
 function isAdopted(animal) {
-	if (animal.isAdopted == true) {
-		return true;
-	}
-	return false;
+	return animal.adopted;
 };
 
 function getName(animal) {
@@ -106,17 +100,15 @@ function getName(animal) {
 
 let adoptedCats = [];
 
-animals.forEach(function (animal, index) {
-	if (isCat(animal)) {
-		if (isAdopted(animal)) {
+animals.forEach(function (animal, index){
+	if (isCat(animal)){
+		if (isAdopted(animal)){
 			adoptedCats.push(getName(animal));
-			console.log(getName(animal));
-			return animal;
 		}
 	}
 });
 
-adoptedCats.forEach(function (cat, index) {
+adoptedCats.forEach(function(cat){
 	console.log(cat);
 });
 
